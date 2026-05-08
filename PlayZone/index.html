@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlayZone | Hardware y Juegos de Élite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f111a;
+            --card-bg: #1a1d29;
+            --accent-purple: #8b5cf6;
+            --accent-cyan: #06b6d4;
+            --text-white: #ffffff;
+            --price-gold: #ffd700;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        header {
+            background-color: rgba(22, 25, 34, 0.95);
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--accent-purple);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo { color: var(--accent-purple); font-size: 1.5em; font-weight: 900; text-decoration: none; }
+        
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.3), var(--bg-dark)), url('Gemini_Generated_Image_2a3h302a3h302a3h.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* --- ESTILOS DEL SLIDER (NUEVO) --- */
+        .slider-container {
+            padding: 20px 5%;
+            overflow-x: auto; /* Permite el deslizamiento */
+            display: flex;
+            gap: 25px;
+            scroll-behavior: smooth;
+            scrollbar-width: thin; /* Para Firefox */
+            scrollbar-color: var(--accent-purple) transparent;
+        }
+
+        /* Estilo de la barra de desplazamiento para Chrome/Edge */
+        .slider-container::-webkit-scrollbar {
+            height: 8px;
+        }
+        .slider-container::-webkit-scrollbar-thumb {
+            background: var(--accent-purple);
+            border-radius: 10px;
+        }
+
+        .product-card {
+            min-width: 280px; /* Ancho fijo para que no se achiquen */
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #2d334a;
+            transition: 0.3s;
+            flex-shrink: 0; /* Evita que las tarjetas se compriman */
+        }
+
+        .product-card img { 
+            width: 100%; 
+            height: 180px; 
+            object-fit: contain; 
+            margin-bottom: 15px; 
+        }
+
+        /* --- RESTO DE ESTILOS --- */
+        .section-title { padding-left: 5%; margin: 50px 0 20px; font-size: 2em; font-weight: 900; }
+        .price { color: var(--accent-cyan); font-size: 1.5em; font-weight: 600; margin-bottom: 15px; }
+        
+        .btn-add {
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .checkout-section {
+            max-width: 1000px;
+            margin: 60px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .box { background: #161922; padding: 30px; border-radius: 20px; border: 1px solid #333; }
+        input { width: 100%; padding: 14px; margin: 12px 0; background: #090b11; border: 1px solid #2d334a; color: white; border-radius: 10px; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="#" class="logo">PLAYZONE</a>
+    <div style="color: var(--accent-cyan); font-weight: 600;">
+        <span id="items-count">0</span> Items | <span id="header-total">$0</span>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>PLAYZONE</h1>
+    <p>Deslizá para descubrir tu próximo setup</p>
+</section>
+
+<h2 class="section-title">Productos Destacados</h2>
+
+<div class="slider-container">
+    <div class="product-card">
+        <img src="96490-producto-1.jpg" alt="GPU">
+        <h3>NVIDIA RTX 4070 Super</h3>
+        <p class="price">$890.000</p>
+        <button class="btn-add">Añadir</button>
+    </div>
+
+    <div class="product-card">
+        <img src="image-051b857c1b38434db955bc77c85b8443.webp" alt="Monitor">
+        <h3>Monitor Curvo 27"</h3>
+        <p class="price">$520.000</p>
+        <button class="btn-add">Añadir</button>
+    </div>
+
+    <div class="product-card">
+        <img src="Mouse Razer Viper V3 Pro.webp" alt="Mouse">
+        <h3>Razer Viper V3 Pro</h3>
+        <p class="price">$185.000</p>
+        <button class="btn-add">Añadir</button>
+    </div>
+
+    <div class="product-card">
+        <img src="Cyberpunk-2077-Ultimate-Edition.jpg" alt="Cyberpunk">
+        <h3>Cyberpunk 2077</h3>
+        <p class="price">$45.500</p>
+        <button class="btn-add">Añadir</button>
+    </div>
+
+    <div class="product-card">
+        <img src="FC26 Steam.webp" alt="FC26">
+        <h3>EA Sports FC 26</h3>
+        <p class="price">$65.000</p>
+        <button class="btn-add">Añadir</button>
+    </div>
+
+    <div class="product-card">
+        <img src="Redragon Zeus X H510.jpg" alt="Headset">
+        <h3>Redragon Zeus X RGB</h3>
+        <p class="price">$78.000</p>
+        <button class="btn-add">Añadir</button>
+    </div>
+
+    <div class="product-card">
+        <img src="Project Zomboid Steam Key.webp" alt="Zomboid">
+        <h3>Project Zomboid</h3>
+        <p class="price">$12.500</p>
+        <button class="btn-add">Añadir</button>
+    </div>
+</div>
+
+<div class="checkout-section">
+    <div class="box">
+        <h2 style="color: var(--accent-purple)">Datos de Envío</h2>
+        <form id="buyer-form">
+            <input type="text" placeholder="Nombre completo" required>
+            <input type="email" placeholder="Correo electrónico" required>
+            <input type="text" placeholder="Dirección" required>
+        </form>
+    </div>
+
+    <div class="box" style="text-align: center;">
+        <h2 style="color: var(--accent-cyan)">Total Compra</h2>
+        <div id="total-price" style="font-size: 3em; font-weight: 900; color: var(--price-gold);">$0</div>
+        <button onclick="checkAndPay()" class="btn-add" style="background: #009ee3;">Pagar con Mercado Pago</button>
+    </div>
+</div>
+
+<script>
+    let currentTotal = 0;
+    let count = 0;
+
+    document.querySelectorAll('.btn-add').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            if(e.target.innerText === "Añadir") {
+                const card = e.target.closest('.product-card');
+                const priceText = card.querySelector('.price').innerText;
+                const priceValue = parseInt(priceText.replace(/[^0-9]/g, ''));
+                
+                currentTotal += priceValue;
+                count++;
+
+                document.getElementById('total-price').innerText = `$${currentTotal.toLocaleString('es-AR')}`;
+                document.getElementById('header-total').innerText = `$${currentTotal.toLocaleString('es-AR')}`;
+                document.getElementById('items-count').innerText = count;
+
+                btn.innerText = "✓";
+                btn.style.background = "#22c55e";
+            }
+        });
+    });
+
+    function checkAndPay() {
+        if (currentTotal === 0) { alert("Carrito vacío"); return; }
+        alert(`Pagando $${currentTotal.toLocaleString('es-AR')}...`);
+    }
+</script>
+
+</body>
+</html>
